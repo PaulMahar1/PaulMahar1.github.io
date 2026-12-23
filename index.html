@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2a1d" />
+  <title>A Very Special Gift 🎁</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <!-- START SCREEN -->
+  <section id="start" class="screen active">
+    <p class="kicker">Merry Christmas, Rake 🎄</p>
+    <div class="photo-frame">
+      <img id="paul-photo" alt="Paul, looking smug" src="assets/paul.jpg"/>
+      <span class="badge">YOUR GIFT GIVER</span>
+    </div>
+    <h1>Your present is hidden behind a series of questions.</h1>
+    <p class="sub">You will not know the answers. Other people will. Go find them.<br/>No skipping. No mercy. No refunds.</p>
+    <button id="start-btn" class="btn big">START 🎁</button>
+    <p class="fineprint">By pressing start you agree that Paul is the favourite child.</p>
+  </section>
+
+  <!-- QUESTION SCREEN -->
+  <section id="quiz" class="screen">
+    <div class="progress"><div id="progress-bar"></div></div>
+    <p id="counter" class="kicker"></p>
+    <h2 id="question-text"></h2>
+    <p id="from-text" class="from"></p>
+
+    <form id="answer-form" autocomplete="off">
+      <input id="answer" type="text" placeholder="Type your answer…" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+      <button class="btn" type="submit">Submit</button>
+    </form>
+
+    <div id="action-box" style="display:none">
+      <ol id="action-steps" class="steps"></ol>
+      <button id="action-btn" class="btn big" type="button">Press here to continue</button>
+    </div>
+
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+    <p id="hint" class="hint"></p>
+    <p id="wrong-count" class="wrong-count"></p>
+
+    <div class="extras">
+      <button id="hint-btn" class="link" type="button">Need a hint?</button>
+      <button id="giveup-btn" class="link" type="button">Give up</button>
+    </div>
+  </section>
+
+  <!-- FINALE SCREEN -->
+  <section id="finale" class="screen">
+    <p class="kicker">🎉 YOU DID IT 🎉</p>
+    <h2>Against all odds.</h2>
+    <p class="sub" id="final-stats"></p>
+    <video id="finale-video" controls playsinline preload="metadata"></video>
+    <p class="fineprint">Turn your volume up. You've earned this. Sort of.</p>
+    <button id="restart-btn" class="link" type="button">Do it all again (why?)</button>
+  </section>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

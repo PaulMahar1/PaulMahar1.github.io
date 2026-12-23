@@ -1,0 +1,152 @@
+:root {
+  --bg: #0f2a1d;
+  --bg2: #173d2a;
+  --red: #d7263d;
+  --gold: #f4c95d;
+  --cream: #fff8e7;
+  --muted: #b9cfc2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 0%, var(--bg2), var(--bg) 70%);
+  color: var(--cream);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Snow ---------- */
+.snow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+    radial-gradient(3px 3px at 150px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 220px 180px, #fff, transparent),
+    radial-gradient(3px 3px at 300px 90px, #fff, transparent),
+    radial-gradient(2px 2px at 350px 220px, #fff, transparent);
+  background-size: 380px 260px;
+  opacity: 0.5;
+  animation: snow 14s linear infinite;
+}
+@keyframes snow { to { background-position: 40px 260px; } }
+
+/* ---------- Screens ---------- */
+.screen {
+  position: relative; z-index: 1;
+  display: none;
+  flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) 22px max(24px, env(safe-area-inset-bottom));
+  gap: 16px;
+  max-width: 480px; margin: 0 auto;
+}
+.screen.active { display: flex; animation: fadeIn .4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } }
+
+h1 { font-size: 1.45rem; line-height: 1.3; }
+h2 { font-size: 1.5rem; line-height: 1.3; }
+.kicker { color: var(--gold); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+.sub { color: var(--muted); line-height: 1.5; }
+.fineprint { color: var(--muted); font-size: .72rem; opacity: .75; }
+.from { color: var(--gold); font-style: italic; font-size: .9rem; min-height: 1em; }
+
+/* ---------- Photo ---------- */
+.photo-frame { position: relative; }
+.photo-frame img {
+  width: 200px; height: 200px; object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--gold);
+  box-shadow: 0 0 0 6px var(--red), 0 10px 30px rgba(0,0,0,.5);
+  animation: bob 3s ease-in-out infinite;
+  background: var(--bg2);
+}
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+.badge {
+  position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%) rotate(-4deg);
+  background: var(--red); color: #fff; font-weight: 800; font-size: .7rem;
+  padding: 4px 10px; border-radius: 4px; white-space: nowrap;
+}
+
+/* ---------- Buttons & inputs ---------- */
+.btn {
+  background: var(--red); color: #fff; border: none;
+  font-size: 1.05rem; font-weight: 700;
+  padding: 14px 22px; border-radius: 12px;
+  box-shadow: 0 4px 0 #8f1726;
+  cursor: pointer;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f1726; }
+.btn.big { font-size: 1.4rem; padding: 18px 48px; animation: pulse 1.6s infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+
+.link {
+  background: none; border: none; color: var(--muted);
+  text-decoration: underline; font-size: .9rem; padding: 8px; cursor: pointer;
+}
+
+form { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+input {
+  width: 100%;
+  font-size: 1.1rem; /* >=16px stops iOS from zooming in */
+  padding: 14px 16px; border-radius: 12px;
+  border: 2px solid var(--gold); background: var(--cream); color: #222;
+  outline: none;
+}
+input:focus { box-shadow: 0 0 0 4px rgba(244,201,93,.35); }
+
+/* ---------- Progress ---------- */
+.progress { width: 100%; height: 10px; background: rgba(255,255,255,.12); border-radius: 99px; overflow: hidden; }
+#progress-bar {
+  height: 100%; width: 0%;
+  background: repeating-linear-gradient(45deg, var(--red) 0 10px, #fff 10px 20px);
+  transition: width .5s ease;
+}
+
+/* ---------- Feedback ---------- */
+.feedback { min-height: 3em; font-weight: 600; line-height: 1.4; }
+.feedback.bad { color: #ff8a8a; }
+.feedback.good { color: #8affb0; }
+.hint { color: var(--gold); font-size: .95rem; min-height: 1em; }
+.wrong-count { color: var(--muted); font-size: .75rem; }
+.extras { display: flex; gap: 16px; justify-content: center; position: relative; }
+
+.shake { animation: shake .45s; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+
+/* Give-up button runs away */
+#giveup-btn { position: relative; transition: transform .2s ease; }
+
+/* ---------- Finale ---------- */
+video {
+  width: 100%; border-radius: 14px;
+  border: 4px solid var(--gold);
+  background: #000;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+/* ---------- Confetti ---------- */
+.confetti {
+  position: fixed; top: -12px; width: 10px; height: 14px; z-index: 5;
+  pointer-events: none; animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+/* ---------- Facebook step instructions ---------- */
+#action-box { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.steps {
+  width: 100%; text-align: left;
+  background: rgba(255,255,255,.07); border: 1px dashed var(--gold); border-radius: 12px;
+  padding: 14px 14px 14px 36px; line-height: 1.5; font-size: .95rem;
+}
+.steps li + li { margin-top: 6px; }
+.steps li::marker { color: var(--gold); font-weight: 700; }
