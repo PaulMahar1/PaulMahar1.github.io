@@ -20,7 +20,7 @@ const CONFIG = {
   video: "assets/finale.mp4",
 
   // How many wrong answers before the hint shows up
-  wrongTriesBeforeHint: 3,
+  wrongTriesBeforeHint: 2,
 
   // Set to false while testing if you want it to forget progress on reload
   rememberProgress: true,
@@ -35,7 +35,7 @@ const QUESTIONS = [
   },
   {
     question: "Myles has been entrusted with a top secret code word. He has been instructed to only give it up after you say \"Uncle Paul is the coolest\" three times, out loud, with feeling. What's the code word?",
-    answers: ["CHANGE ME"], // 👈 tell Myles a code word and put it here
+    answers: ["Turnip", "turnip"], // 👈 tell Myles a code word and put it here
     hint: "More feeling. He's a tough critic.",
     from: "Myles",
   },
@@ -47,7 +47,7 @@ const QUESTIONS = [
   },
   {
     question: "Mason also has a code word, but Mason's price is a bribe. Snacks, lego, cash, whatever he wants. Negotiate. What's the code word?",
-    answers: ["CHANGE ME"], // 👈 tell Mason a code word and put it here
+    answers: ["Goober", "goober"], // 👈 tell Mason a code word and put it here
     hint: "Have you tried offering more?",
     from: "Mason (accepts bribes)",
   },
@@ -84,7 +84,7 @@ const QUESTIONS = [
   },
   {
     question: "Memphis knows the next code word, but he will only tell you after you do your best chicken dance. In public would be ideal. What's the code word?",
-    answers: ["CHANGE ME"], // 👈 tell Memphis a code word and put it here
+    answers: ["Farts", "farts"], // 👈 tell Memphis a code word and put it here
     hint: "Flap harder.",
     from: "Memphis (chicken dance required)",
   },
